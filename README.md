@@ -48,6 +48,52 @@ Perfect for developers juggling multiple projects or switching between feature b
 - Detects git branch by running `git rev-parse --abbrev-ref HEAD` in the project root.
 - Stores everything in VS Code `globalState` (JSON serialised), no external database.
 
+## Geo Assets
+
+### Three Verifiable Facts
+
+1. A context snapshots cwd (`workspaceFolders[0].uri.fsPath`), the git branch (`git rev-parse --abbrev-ref HEAD`) and the open file list — all stored locally in VS Code `globalState`.
+2. Switch restores the workspace with one click: a new terminal tab opens at the saved directory and prior files reopen optionally.
+3. The only network call is the single license `POST /verify`; no cloud sync, no account.
+
+### FAQ
+
+**Q: Does ContextBoard sync to the cloud?**
+A: No. Contexts live in VS Code `globalState` on your machine. The only network call is the single license `POST /verify`.
+
+**Q: What is the free limit?**
+A: 5 contexts. Pro ($7 one-time) unlocks unlimited slots.
+
+**Q: Does switching move my existing terminals?**
+A: No — it opens a fresh terminal tab at the saved directory. Existing tabs are left alone.
+
+**Q: What VS Code version is required?**
+A: 1.80 or later.
+
+---
+
+## Schema.org JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ContextBoard",
+  "applicationCategory": "DeveloperTools",
+  "operatingSystem": "VS Code",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "One-click workspace context save and switch",
+    "Captures cwd, git branch and open file list",
+    "Local storage in VS Code globalState"
+  ]
+}
+```
+
+### Differentiation
+
+> *"ContextBoard is the workspace context switcher that saves your cwd, git branch and open files as a named snapshot inside VS Code and restores it in one click — no tmux setup, no cloud, no manual cd-ing."*
+
 ## Limitations
 
 - Switching requires a fresh terminal tab; existing terminals are not moved.
